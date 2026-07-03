@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-Keaper</title>
+    <link rel="stylesheet" href="not2.css">
+</head>
+<body>
+    <div class="  notlist    text-center     mt-10   flex  w-[25rem] h-[40rem] bg-[linear-gradient(105deg,#BAD7F2_0%,white 150%)]">
+       <p class="font-xl font-vazir ml-9 text-blue "   >Note.List</p>
+       <div class="listItem">
+         <ol class="list-item" draggable="true"></ol>
+       </div>
+       <div class="plus text-blue font-xxl">+</div>
+    </div>
+  <div id="myModal" class="modal">
+    <div class="modal-content"></div>
+    <button class="close-button">&times;</button>
+    <div class="hame">  
+      <div class="input-box">
+        <span>Title</span>
+        <input class="result" type="text">
+        <h3 id="modal-msg"></h3>
+         <p id="modal-error" style="color: red; display: none;"></p>
+        <button class="sub" type="submit">submit</button>
+      </div>
+    </div>
+  </div>
+</body>
+<script src="note2.js"></script>
+</html>
