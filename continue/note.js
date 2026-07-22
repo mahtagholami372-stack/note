@@ -231,7 +231,6 @@ workBtn.addEventListener("click",function(){
 
 
 
-
 const tt=document.querySelector(".not")
 tt.addEventListener("click",function(){
     window.location.href="note2.html"

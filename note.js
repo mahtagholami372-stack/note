@@ -42,13 +42,14 @@ if(r==="" || date==="" || time===""){
             checkbox.type="checkbox"
             checkbox.checked = false;
             checkbox.addEventListener("change",function(e){
-                if(e.target.checked){
-                    e.target.parentElement.style.textDecoration="line-through"
-                }
-                else{
-                     e.target.parentElement.style.textDecoration="none"
-                }
-            })
+    const wrapper = e.target.parentElement.querySelector(".task-content");
+    if(e.target.checked){
+        wrapper.style.textDecoration="line-through"
+    }
+    else{
+        wrapper.style.textDecoration="none"
+    }
+})
             newItem.appendChild(checkbox)
             const wrapper=document.createElement("div")
 wrapper.className="task-content"
@@ -64,6 +65,10 @@ dateSpan.innerHTML=`<i class="fa-regular fa-calendar"></i> ${date} — ${time}`
 wrapper.appendChild(titleSpan)
 wrapper.appendChild(dateSpan)
 newItem.appendChild(wrapper)
+const creatButton=document.createElement("button")
+creatButton.className="deletebtn"
+creatButton.textContent="✕"
+newItem.appendChild(creatButton)
             c.appendChild(newItem)
             modal.style.display="none"
              t.value=""
@@ -309,10 +314,13 @@ if(closes){
         MG.style.display="none"  
     })
 }   
-
-
-
-
+document.querySelector(".total").addEventListener("click",function(event){
+    const eventt=event.target.closest(".deletebtn")
+    if(eventt){
+         console.log("ggg")
+        eventt.closest("li").remove()
+    }
+})
 const tt=document.querySelector(".not")
 tt.addEventListener("click",function(){
     window.location.href="note2.html"
