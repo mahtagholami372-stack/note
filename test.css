@@ -1,4 +1,5 @@
- @font-face {
+
+@font-face {
   font-family: 'Vazir';
   src: url('Vazir.woff2') format('woff2');
   font-weight: 400;
@@ -60,6 +61,7 @@
    justify-content: center;
    font-size: x-large;
    position: relative;
+   overflow-y: auto;
 }
 
 .today2{
@@ -74,6 +76,8 @@
      margin-bottom: 10px;
      font-size:x-large ; 
      position: relative;
+     overflow-y: auto;
+  
 }
 .today3{
   display: flex;
@@ -87,6 +91,8 @@
   font-size: x-large;
   color: #EE4266;
   position: relative;
+  overflow-y: auto;
+  
 }
 
 
@@ -108,6 +114,7 @@
   position: absolute;
   bottom: 0;
   right: 10px;
+  cursor: pointer;
 }
 
 .open-modal .today3{
@@ -159,14 +166,14 @@
  display: flex;
  width: 100px;
   height: 60px;
-  background-color: #CAE5FF;
   border-radius: 10px;
-  margin-left: 80px;
+  margin-left: 64px;
   margin-top: 50px;
   text-align: center;
   justify-content: center;
   align-items: center;
   font-family: "Vazir",sans-serif;
+  border: 2px solid darkblue;
 }
 .hame{
   display: flex;
@@ -197,13 +204,14 @@
 }
 #modal-msg{
     position: fixed;
-    top: 800px;
-    right: 20px;
-    background: #C1DBE3;
+    bottom: 35px;
+    right: 49px;
+    background:#CAE5FF;
     padding: 12px 20px;
     border-radius: 8px;
     font-size: 14px;
     display: none;
+    color: darkblue;
     z-index: 2000;
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
     animation: modal-msg 2.5s ;
@@ -221,19 +229,65 @@
 
 
 ul li {
-    display: flex; 
-    align-items: flex-start; 
-    justify-content: flex-start;
-  padding: 5px;
-    color: #023618;
-    font-size: 1.1rem;
-     margin-left:35px;
-    white-space: nowrap; 
-      font-family: "Vazir",sans-serif;
-  font-size: medium;
-  display: flex;
-  direction: rtl;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: rgba(255,255,255,0.55);
+    border-radius: 12px;
+    padding: 8px 10px;
+    direction: rtl;
+    width: 100%;
+    max-width: 230px;
+    box-sizing: border-box;
+    margin-left: 0;
+    font-family: "Vazir", sans-serif;
 }
+ul li input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+}
+
+.task-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.task-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    line-clamp: 1;
+    overflow: hidden;
+    font-weight: 600;
+    color: #1E3888;
+    font-size: 13.5px;
+}
+
+
+.task-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    color: #3d5a99;
+    background: rgba(255,255,255,0.6);
+    border-radius: 6px;
+    padding: 2px 6px;
+    width: fit-content;
+    white-space: nowrap;
+}
+
+
+
+
+
+
+
 .h22{
   position: absolute;
   left: 10px;
@@ -244,18 +298,23 @@ ul li {
   display: flex;
   text-align: right;
   justify-content: flex-start;
-  align-items: flex-start;
+  align-items: center;     
   padding: 0;
   margin-top: 50px;
-  margin-left:45px;
+  margin-left: 6rem;           
+  width: 100%;
   flex-direction: column;
   font-family: "Vazir",sans-serif;
+  
+  
 }
-ul li input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
-}
+
+
+
+
+
+
+
 
 .shoot {
   transform: scale(1.05);
@@ -321,7 +380,7 @@ body.dark-mode .circle{
 }
 
 .dashboard{
-  color: #121212;
+  color:#121212;
   font-family: "Vazir",sans-serif;
   font-size: medium;
   margin-right: 30rem; 
@@ -344,12 +403,77 @@ body.dark-mode .circle{
 
 
 .traSh{
-     color: #121212;
+  color: #121212;
   font-family: "Vazir",sans-serif;
   font-size: medium;
   margin-right: 30rem;
 }
+details div p {
+  color: darkblue;
+  font-family: "Vazir", sans-serif;
+  padding: 5px 20px;
+  cursor: pointer !important;
+}
 
+.work{
+  display: inline-block;
+  transform-origin: center;
+}
+
+
+.work:hover{
+  display: flex;
+  transform: scale(1.05);
+  animation:  work 0.5s ;
+}
+
+
+.Todayy{
+  display: inline-block;
+  transform-origin: center;
+}
+
+.Todayy:hover{
+  display: flex;
+  transform: scale(1.05);
+  animation:  work 0.5s ;
+}
+
+
+.col{
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+@keyframes work {
+  from{
+    opacity: 0;
+  }
+  to{
+    opacity: 1;
+  }
+  
+}
+
+
+
+summary.dash {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.dash::-webkit-details-marker {
+  display: none;
+}
+
+summary.dash::marker {
+  display: none;
+}
 
 
 
@@ -363,6 +487,7 @@ body.dark-mode .circle{
 
 .nt{
   padding: 25px;
+  cursor: pointer;
 }
 
 
@@ -383,6 +508,245 @@ body.dark-mode .circle{
     box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
     border: 3px solid #5C9EAD;
 }
+
+
+#work1{
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+
+#Modal-Msg{
+    background: #FFFFFF;
+    
+    border-radius: 8px;
+    color: #5C9EAD;
+    width: 35rem;
+    height: 30rem;
+    position: relative;
+    font-family: "Vazir",sans-serif;
+    
+    overflow-y: auto;
+
+}
+
+
+#Today-Modal-Msg {
+    background: white;
+    width: 35rem;
+    height: 30rem;
+
+    padding: 20px;
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+.today-date {
+    margin-bottom: 15px;
+    color: #0891B2;
+}
+
+.today-progress {
+    margin-top: auto;
+}
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 8px;
+}
+
+.progress-header span:first-child {
+  color:lightskyblue;
+  font-weight: 600;
+}
+
+.progress-percent {
+  color: #1E3888;
+  font-weight: 700;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: #EAF2FF;
+  border-radius: 20px;
+  overflow: hidden; 
+}
+
+
+
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #0D9488;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+
+
+
+
+
+
+
+
+.closebutton{
+    right: 25rem;
+    position: absolute;
+    top: 5rem;
+    display: flex;
+    cursor: pointer;
+    color: #94A3B8;
+    font-size: 22px;
+    font-weight: bold;
+    z-index: 1000;
+}
+
+.closebutton:hover{
+  color: #475569;
+}
+
+
+#note{
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+.closesbutton{
+   right: 25rem;
+    position: absolute;
+    top: 5rem;
+    display: flex;
+    cursor: pointer;
+    color: #5C9EAD;
+    font-size: 22px;
+    font-weight: bold;
+    z-index: 1000;
+}
+
+.notes-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #1E293B;
+    font-family: "Vazir",sans-serif;
+    
+
+}
+
+
+
+.note-list {
+    flex: 1;
+    align-items: flex-end;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+  
+    overflow-y: auto;
+}
+
+
+.note-list li {
+    border: 2px solid #E2E8F0;
+    border-radius: 8px;
+    display: flex;
+    align-items: stretch;
+    padding: 10px;
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    justify-content: center;
+    
+}
+
+
+.work-list {
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+}
+
+.work-list li {
+    box-sizing: border-box;
+    padding-top: 2rem;
+    background: rgba(255,255,255,0.55);
+    color: #1E3888;
+    font-family: "Vazir", sans-serif;
+    text-align: right; 
+    padding-right: 1rem;
+    display: block;
+    margin-top: 3rem;
+    width: 100%;
+    max-width: none;   /* ← این خط جدیده، override می‌کنه اون max-width:230px رو */
+}
+
+/* انتقال اسکرول‌بار به سمت چپ بدون تغییر چیدمان محتوا */
+.main-container,
+.today1,
+.today2,
+.today3,
+.note-list,
+.work-list {
+    direction: rtl;
+}
+
+/* حفظ جهت اصلی محتوای داخلی */
+.main-container > *,
+.today1 > *,
+.today2 > *,
+.today3 > *
+ {
+    direction: ltr;
+}
+
+/* در صورت نیاز برای متن‌های فارسی */
+.main-container,
+.today1,
+.today2,
+.today3,
+.note-list,
+.work-list {
+    text-align: right;
+}
+
+
+
+
+
+
+
+
+
 /* ====== Responsive Safe Mode ====== */
 
 @media (max-width: 1024px) {

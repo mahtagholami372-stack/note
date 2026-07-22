@@ -219,6 +219,19 @@ searchinput.addEventListener("input",function(){
         }
     }
 }) 
+console.log("m")
+const workBtn=document.querySelector(".work")
+const MODAL=document.querySelector("#work1")
+workBtn.addEventListener("click",function(){
+    console.log("m")
+    MODAL.style.display="flex"
+    
+
+})
+
+
+
+
 const tt=document.querySelector(".not")
 tt.addEventListener("click",function(){
     window.location.href="note2.html"

@@ -137,7 +137,17 @@ p{
 }
 
 .shoot{
-  color: yellow;
-  transition: all 0.5s ease;
-  transform: scale(1.05);
+    color: black;
+    transition: transform 0.3s ease;
+    transform: scale(1.02);
+    z-index: 10;
+    position: relative;
 }
+
+
+ol {
+  list-style: none;
+}
+
+
+

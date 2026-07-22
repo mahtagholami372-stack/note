@@ -1,3 +1,4 @@
+
 const modal=document.querySelector("#myModal")
 const pl=document.querySelector(".plus")
 pl.addEventListener("click",function(){
@@ -10,20 +11,21 @@ if(closeBtn){
     })
 }
 const input=document.querySelector(".result")
+
 const listitem=document.querySelector(".list-item")
 const subb=document.querySelector(".sub")
 subb.addEventListener("click",function(){
     const newItem=document.createElement("li") 
     newItem.textContent=input.value
  listitem.appendChild(newItem)
+ mahta(newItem)
  input.value=""
- 
+ modal.style.display="none"
 })
-const item=document.querySelectorAll(".list-item")
 let drag=null
-item.forEach(r =>{
+function mahta(r){
     r.setAttribute("draggable","true")
-    r.addEventListener("dragstart",function(){
+    r.addEventListener("dragstart",function(event){
         drag=this
         drag.classList.add("shoot")
     })
@@ -31,36 +33,26 @@ item.forEach(r =>{
         event.preventDefault()
     })
     r.addEventListener("drop",function(){
-        if(drag & drag!==this){
-            const dragTask=drag.querySelector(".listitem")
-            const thisTask=this.querySelector(".listitem")
-            if(dragTask && thisTask){
-                const tempHTML=dragTask.innerHTML
-                dragTask.innerHTML=thisTask.innerHTML
-                thisTask.innerHTML=tempHTML
-            }
-            let dragclass=drag.classList
-            let thisclass=this.classList
-            dragclass.forEach(items =>{
-                if(items.startsWith("list-item")) dragclass=items
-            })
-            thisclass.forEach(items =>{
-                if(items.startsWith("list-item")) thisclass=items
-            })
-            if(dragclass && thisclass){
-                 drag.classList.remove(dragclass)
-                drag.classList.add(thisclass)
-                this.classList.remove(thisclass)
-                this.classList.add(dragclass)
-            }
-            setTimeout(function(){
-              if(drag) drag.classList.remove("shoot")
-            },500)
+        if(drag && drag!==this){               
+                const temp=this.textContent
+                this.textContent=drag.textContent
+                drag.textContent=temp
+                console.log(temp)
+                 
+                
+                
         }
         drag=null
     })
     r.addEventListener("dragend",function(){
+        
         if(drag) drag.classList.remove("shoot")
-            drag=null
+            
     })
-})
+}
+document.querySelectorAll(".list-item li ").forEach(mahta)
+
+
+document.querySelector('.back').addEventListener('click', function () {
+    window.location.href = 'note-continue-backup.html';
+});

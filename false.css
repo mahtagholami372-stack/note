@@ -1,0 +1,282 @@
+@font-face {
+  font-family: 'Vazir';
+  src: url('Vazir.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazir';
+  src: url('Vazir-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+}
+
+
+.notlist{
+   display: flex;
+    flex-direction: column; 
+    width: 25rem;
+    height: 40rem;
+    background:  linear-gradient(105deg, #BAD7F2 0%, white 150%);
+    margin-top: 0rem;
+    border-radius: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+
+p{
+    font-size: x-large;
+    color: blue;
+}
+
+.plus{
+    color: blue;
+    font-size:60px;
+    position: absolute;
+    right: 3rem;
+    bottom: 10rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.modal{
+   display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 15px;
+}
+
+.close-button {
+    margin-right: 30rem;
+    position: absolute;
+    margin-bottom: 24rem;
+    display: flex;
+    cursor: pointer;
+    color:darkblue;
+    font-size: 22px;
+    font-weight: bold;
+    z-index: 1000;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    
+}
+.hame{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 500px;
+  height: 400px;
+  background-color: white;
+   box-sizing: border-box;
+   flex-direction: column;
+   border-radius: 8px;
+}
+
+.hame input[type="text"]{
+  font-family: "Vazir",sans-serif;
+  font-size: xx-large;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  border: 3px solid darkblue;
+  border-radius: 8px;
+  padding: 12px 15px;
+  width: 25rem;
+  height: 18rem;
+}
+
+.sub {
+ font-size: 1.1rem;
+ padding: 10px;
+ display: flex;
+ width: 4rem;
+  height: 2rem;
+  background-color: #CAE5FF;
+  border-radius: 10px;
+  margin-left: 11rem;
+  margin-top: 3rem;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  font-family: "Vazir",sans-serif;
+  cursor: pointer;
+}
+.listItem{
+    width: 100%;
+    flex: 1;
+    padding: 0 1rem;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+
+
+.list-item{
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    text-align: right;
+}
+
+
+.list-item li{
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+     content: ".";
+}
+
+
+.list-item li::before{
+    content: "";
+  width: 8px;
+  height: 8px;
+  background: #1e40af;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 10px;
+}
+
+
+
+
+
+.shoot{
+    color: black;
+    transition: transform 0.3s ease;
+    transform: scale(1.02);
+    z-index: 10;
+    position: relative;
+}
+
+
+ol {
+  list-style: none;
+}
+
+.back{
+  position: absolute;
+  top: 1.4rem;
+  left: 1.4rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #1e40af;
+  font-size: 20px;
+  transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+
+
+
+
+
+
+/* ===== Added for responsiveness ===== */
+@media (max-width: 768px) {
+
+  .notlist{
+    width: 90%;
+    max-width: 25rem;
+    margin-top: 4rem;
+  }
+
+  .hame{
+    width: 90%;
+    max-width: 500px;
+  }
+
+  .close-button{
+    margin-right: 15rem;
+    margin-bottom: 18rem;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .notlist{
+    width: 100%;
+    max-width: 20rem;
+    height: auto;
+    min-height: 35rem;
+    margin-top: 2rem;
+  }
+
+  p{
+    margin-left: 0;
+    font-size: large;
+  }
+
+  .plus{
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+
+  .hame{
+    width: 95%;
+    max-width: 320px;
+    height: auto;
+    padding: 1rem;
+  }
+
+  .hame input[type="text"]{
+    width: 90%;
+    height: auto;
+    min-height: 8rem;
+    font-size: large;
+  }
+
+  .sub{
+    margin-left: 0;
+  }
+
+  .close-button{
+    margin-right: 0;
+    top: 1rem;
+    right: 1rem;
+    margin-bottom: 0;
+  }
+
+  .list-item{
+    margin-bottom: 2rem;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .notlist{
+    max-width: 100%;
+  }
+
+  p{
+    font-size: medium;
+  }
+}
